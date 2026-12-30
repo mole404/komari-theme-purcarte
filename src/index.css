@@ -245,7 +245,7 @@
 /* 只做位移不做透明度：祖先一旦 opacity < 1 就成为 backdrop root，卡片磨砂会在动画期间失效 */
 @keyframes fadeIn {
   from {
-    transform: translateY(6px);
+    transform: translateY(-6px);
   }
   to {
     transform: translateY(0);
