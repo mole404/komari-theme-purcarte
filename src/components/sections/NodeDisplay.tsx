@@ -23,7 +23,7 @@ export const NodeDetailModal = ({ node, onClose }: NodeDetailModalProps) => {
   const handleClose = () => {
     setIsClosing(true);
     setIsOpen(false);
-    setTimeout(onClose, 300);
+    setTimeout(onClose, 200);
   };
 
   const { pingChartTimeInPreview, enableInstanceDetail, enablePingChart } =
@@ -32,12 +32,12 @@ export const NodeDetailModal = ({ node, onClose }: NodeDetailModalProps) => {
 
   return (
     <div
-      className={`fixed inset-0 flex items-center justify-center z-50 p-4 bg-black/40 transition-opacity duration-300 ${
+      className={`fixed inset-0 flex items-center justify-center z-50 p-4 bg-black/40 transition-opacity duration-200 ${
         isOpen && !isClosing ? "opacity-100" : "opacity-0"
       }`}
       onClick={handleClose}>
       <div
-        className={`purcarte-blur theme-card-style p-5 w-full max-w-4xl max-h-[80vh] shadow-2xl transition-transform duration-300 ${
+        className={`purcarte-blur theme-card-style p-5 w-full max-w-4xl max-h-[80vh] shadow-2xl transition-transform duration-200 ${
           isOpen && !isClosing ? "scale-100" : "scale-95"
         }`}
         onClick={(e) => e.stopPropagation()}>

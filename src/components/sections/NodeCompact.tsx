@@ -80,7 +80,7 @@ export const NodeCompact = ({ node, onShowDetails }: NodeCompactProps) => {
         </button>
       </CardHeader>
       <CardContent className="flex-grow space-y-1 text-xs flex-shrink-0 tabular-nums">
-        <div className="flex flex-wrap content-start gap-1 min-h-[3rem]">
+        <div className="flex flex-wrap gap-1">
           <Tag tags={tagList} />
         </div>
         <div className="border-t border-(--accent-4)/50 my-1"></div>

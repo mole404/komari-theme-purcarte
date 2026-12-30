@@ -98,7 +98,7 @@ export const NodeGrid = ({
         </button>
       </CardHeader>
       <CardContent className="flex-grow space-y-3 text-sm text-nowrap tabular-nums">
-        <div className="flex flex-wrap content-start gap-1 mb-2 min-h-[3rem]">
+        <div className="flex flex-wrap gap-1 mb-2">
           <Tag tags={tagList} />
         </div>
         <div className="border-t border-(--accent-4)/50 my-2"></div>
@@ -276,8 +276,8 @@ export const NodeGrid = ({
                   <CircleProgress
                     value={trafficPercentage}
                     maxValue={100}
-                    size={44}
-                    strokeWidth={4}
+                    size={40}
+                    strokeWidth={5}
                     showPercentage={true}
                   />
                 )}

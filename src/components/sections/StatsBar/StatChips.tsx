@@ -27,7 +27,7 @@ export const StatChip = memo(
           )}>
           <div
             className={cn(
-              "text-[11px] font-medium leading-none text-(--theme-text-muted-color)",
+              "text-xs font-medium leading-none text-(--theme-text-muted-color)",
               isMobile ? "" : "tracking-widest"
             )}
             style={
@@ -50,7 +50,7 @@ export const StatChip = memo(
     return (
       <div className="w-full py-1">
         <div className="flex flex-col gap-1.5 items-center">
-          <label className="text-[11px] font-medium leading-none text-(--theme-text-muted-color)">
+          <label className="text-xs font-medium leading-none text-(--theme-text-muted-color)">
             {label}
           </label>
           <div

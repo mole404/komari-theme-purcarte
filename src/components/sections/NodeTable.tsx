@@ -308,8 +308,8 @@ const NodeTableRow = ({
                   <CircleProgress
                     value={trafficPercentage}
                     maxValue={100}
-                    size={44}
-                    strokeWidth={4}
+                    size={40}
+                    strokeWidth={5}
                     showPercentage={true}
                   />
                 </div>

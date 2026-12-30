@@ -58,9 +58,7 @@ export const CircleProgress: React.FC<CircleProgressProps> = ({
       </svg>
       {showPercentage && (
         <div
-          className={`absolute inset-0 flex items-center justify-center font-medium tabular-nums ${
-            size >= 48 ? "text-xs" : "text-[10px]"
-          }`}>
+          className="absolute inset-0 flex items-center justify-center text-xs font-medium tabular-nums">
           {percentage.toFixed(0)}%
         </div>
       )}
