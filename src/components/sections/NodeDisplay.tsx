@@ -37,7 +37,7 @@ export const NodeDetailModal = ({ node, onClose }: NodeDetailModalProps) => {
       }`}
       onClick={handleClose}>
       <div
-        className={`purcarte-blur theme-modal-style p-6 w-full max-w-5xl max-h-[85vh] transition-transform duration-200 ${
+        className={`purcarte-blur purcarte-blur-fixed theme-modal-style p-6 w-full max-w-5xl max-h-[85vh] transition-transform duration-200 ${
           isOpen && !isClosing ? "scale-100" : "scale-95"
         }`}
         onClick={(e) => e.stopPropagation()}>
