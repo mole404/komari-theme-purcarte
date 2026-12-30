@@ -52,7 +52,7 @@ const Instance = memo(({ node }: InstanceProps) => {
 
   return (
     <Card className="h-full">
-      <CardContent className="grid grid-cols-2 @md:grid-cols-3 @lg:grid-cols-4 gap-x-6 gap-y-5 p-5">
+      <CardContent className="grid grid-cols-2 @md:grid-cols-3 @lg:grid-cols-[repeat(4,minmax(0,auto))] @lg:justify-between gap-x-6 gap-y-5 p-5">
         <InfoItem
           label={t("instancePage.cpu")}
           value={`${node.cpu_name} (x${node.cpu_cores})`}
