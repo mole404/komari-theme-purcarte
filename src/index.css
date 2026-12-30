@@ -177,7 +177,7 @@
   }
 
   .theme-card-style {
-    @apply rounded-lg shadow-sm shadow-(color:--accent-12)/50 box-border border border-(--accent-12)/50;
+    @apply rounded-lg shadow-sm shadow-(color:--accent-12)/50 box-border border! border-(--accent-a4)!;
   }
 
   .theme-modal-style {
