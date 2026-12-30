@@ -122,7 +122,7 @@ const HomePage: React.FC<HomePageProps> = ({
       )}
 
       {enableGroupedBar && !mergeGroupsWithStats && groups?.length > 1 && (
-        <div className="flex purcarte-blur theme-card-style whitespace-nowrap overflow-x-auto items-center w-fit max-w-full min-w-[300px] text-primary space-x-2 px-4 py-1.5 my-4 mx-auto">
+        <div className="flex purcarte-blur theme-card-style whitespace-nowrap overflow-x-auto items-center w-fit max-w-full text-primary space-x-2 px-4 py-1.5 my-4 mx-auto">
           {groups?.map((group: string) => (
             <Button
               key={group}
