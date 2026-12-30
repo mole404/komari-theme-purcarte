@@ -81,6 +81,7 @@
   --main-width: 85vw;
   --setting-width: 24rem;
   --purcarte-blur: 10px;
+  --purcarte-blur-fixed: 10px;
   --body-background-url: url("");
   --body-mask: rgba(0, 0, 0, 0);
 }
@@ -157,6 +158,12 @@
 
   .purcarte-blur {
     @apply bg-(--purcarte-card-color)! backdrop-blur-(--purcarte-blur)!;
+  }
+
+  /* 浮层（Toast / 下拉菜单 / 设置面板）必须始终磨砂：它们盖在背景图上，
+     一旦跟着「磨砂玻璃」开关关掉就透出底图、文字看不清 */
+  .purcarte-blur-fixed {
+    @apply backdrop-blur-(--purcarte-blur-fixed)!;
   }
 
   .rt-Badge-tag-transparent {

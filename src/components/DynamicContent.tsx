@@ -86,6 +86,8 @@ export function DynamicContent({ children }: { children: ReactNode }) {
     styles.push(`--body-bg: ${appearance === "dark" ? "#0a0a0a" : "#fafafa"};`);
     styles.push(`--body-background-url: url(${imageUrl});`);
     styles.push(`--purcarte-blur: ${isBlurOff ? 0 : blurPx}px;`);
+    // 浮层用：与开关无关，始终用配置的模糊半径
+    styles.push(`--purcarte-blur-fixed: ${blurPx}px;`);
 
     // 背景遮罩：0-100 的整数，越靠近 100 背景越暗，同时覆盖图片与视频背景
     const maskRaw = isMobile ? backgroundMaskMobile : backgroundMaskDesktop;
