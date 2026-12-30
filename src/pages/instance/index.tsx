@@ -182,13 +182,13 @@ const InstancePage = () => {
     <div className="text-card-foreground space-y-4 my-4 fade-in @container">
       <Card className="flex items-center justify-between p-4 mb-4 text-primary">
         <div className="flex items-center gap-2 min-w-0">
-          <Button
-            className="flex-shrink-0"
-            variant="outline"
-            size="icon"
-            onClick={() => navigate(-1)}>
-            <ArrowLeft />
-          </Button>
+          <button
+            type="button"
+            aria-label={t("setting.back")}
+            onClick={() => navigate(-1)}
+            className="flex-shrink-0 inline-flex items-center justify-center size-9 rounded-full bg-(--accent-a4) text-secondary-foreground transition-colors hover:bg-(--accent-a6) hover:text-primary">
+            <ArrowLeft className="size-5" />
+          </button>
           <div className="flex items-center gap-2 min-w-0">
             <Flag flag={node.region}></Flag>
             <span className="text-xl md:text-2xl font-bold">{node.name}</span>

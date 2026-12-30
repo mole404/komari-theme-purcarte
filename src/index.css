@@ -137,12 +137,12 @@
     --purcarte-card-color: var(--card-light);
     --theme-text-muted-color: var(--secondary-foreground);
     --theme-line-muted-color: rgb(from var(--secondary-foreground) r g b / 0.8);
-    --status-ok: #15803d;
-    --status-warn: #b45309;
-    --status-danger: #b91c1c;
+    --status-ok: #22c55e;
+    --status-warn: #d97706;
+    --status-danger: #dc2626;
     --chart-line-1: #2563eb;
     --chart-line-2: #ea580c;
-    --chart-line-3: #0d9488;
+    --chart-line-3: #06b6d4;
   }
 
   .radix-themes.dark {
