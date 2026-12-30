@@ -32,32 +32,6 @@
   --boot-accent-2: #7d6ad8;
 }
 
-/* 背景光晕：跟主题色同源，压得很低，避免抢焦点 */
-.boot-aura {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(110px);
-  pointer-events: none;
-}
-
-.boot-aura-1 {
-  width: 540px;
-  height: 540px;
-  left: -90px;
-  top: -130px;
-  opacity: 0.8;
-  background: radial-gradient(circle, var(--boot-accent) 0%, transparent 68%);
-}
-
-.boot-aura-2 {
-  width: 640px;
-  height: 640px;
-  right: -150px;
-  bottom: -190px;
-  opacity: 0.45;
-  background: radial-gradient(circle, #6f8ff0 0%, transparent 68%);
-}
-
 .boot-inner {
   position: relative;
   text-align: center;

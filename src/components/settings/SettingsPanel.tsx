@@ -272,8 +272,8 @@ const SettingsPanel = ({ isOpen, onClose }: SettingsPanelProps) => {
   };
 
   const panelClasses = isMobile
-    ? "fixed bottom-0 left-0 w-full h-3/4 bg-gray-100/90 dark:bg-gray-900/90 theme-card-style shadow-lg z-50 p-4 overflow-y-auto transform transition-transform duration-300 ease-in-out"
-    : "h-screen w-(--setting-width) bg-gray-100/90 dark:bg-gray-900/90 theme-card-style shadow-lg p-4 overflow-y-auto flex-shrink-0";
+    ? "fixed bottom-0 left-0 w-full h-3/4 purcarte-blur theme-card-style shadow-lg z-50 p-4 overflow-y-auto transform transition-transform duration-300 ease-in-out"
+    : "h-screen w-(--setting-width) purcarte-blur theme-card-style shadow-lg p-4 overflow-y-auto flex-shrink-0";
 
   if (!isOpen) return null;
 
@@ -293,7 +293,7 @@ const SettingsPanel = ({ isOpen, onClose }: SettingsPanelProps) => {
         </Button>
       </div>
       <div className="flex flex-wrap gap-2 mb-4">
-        <Button asChild>
+        <Button asChild variant="outline">
           <label htmlFor="import-config">
             {t("setting.import")}
             <input
@@ -305,16 +305,18 @@ const SettingsPanel = ({ isOpen, onClose }: SettingsPanelProps) => {
             />
           </label>
         </Button>
-        <Button onClick={handleExport}>{t("setting.export")}</Button>
-        <Button onClick={handlePreviewToggle}>
+        <Button variant="outline" onClick={handleExport}>
+          {t("setting.export")}
+        </Button>
+        <Button variant="outline" onClick={handlePreviewToggle}>
           {isPreviewing
             ? t("setting.togglePreview.on")
             : t("setting.togglePreview.off")}
         </Button>
-        <Button onClick={handleReset}>{t("setting.reset")}</Button>
-        <Button onClick={handleSave} className="bg-green-500">
-          {t("setting.save")}
+        <Button variant="outline" onClick={handleReset}>
+          {t("setting.reset")}
         </Button>
+        <Button onClick={handleSave}>{t("setting.save")}</Button>
       </div>
       <div className="flex items-center mb-4">
         <span

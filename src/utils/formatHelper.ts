@@ -107,7 +107,7 @@ export const formatTrafficLimit = (
 };
 
 export const getProgressBarClass = (percentage: number) => {
-  if (percentage > 90) return "bg-red-600";
-  if (percentage > 60) return "bg-yellow-400";
-  return "bg-green-500";
+  if (percentage > 90) return "bg-(--status-danger)";
+  if (percentage > 60) return "bg-(--status-warn)";
+  return "bg-(--status-ok)";
 };

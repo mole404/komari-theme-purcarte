@@ -39,8 +39,12 @@ const LoadCharts = memo(
 
     // 样式和颜色
     const cn = "flex flex-col w-full overflow-hidden";
-    const chartMargin = { top: 8, right: 16, bottom: 8, left: 16 };
-    const colors = ["#F38181", "#FCE38A", "#EAFFD0", "#95E1D3"];
+    const chartMargin = { top: 8, right: 28, bottom: 8, left: 12 };
+    const colors = [
+      "var(--chart-line-1)",
+      "var(--chart-line-2)",
+      "var(--chart-line-3)",
+    ];
 
     // 图表配置
     const chartConfigs = [
@@ -119,7 +123,7 @@ const LoadCharts = memo(
         dataKey: "disk",
         yAxisDomain: [0, node?.disk_total || 100],
         yAxisFormatter: (value: number, index: number) =>
-          index !== 0 ? formatBytes(value) : "",
+          index !== 0 ? formatBytes(value, false, 0) : "",
         color: colors[0],
         data: chartData,
         tooltipFormatter: (value: number) => formatBytes(value),
@@ -152,13 +156,13 @@ const LoadCharts = memo(
           },
           {
             dataKey: "net_out",
-            color: colors[3],
+            color: colors[2],
             tooltipLabel: t("chart.upload"),
             tooltipFormatter: (value: number) => `${formatBytes(value, true)}`,
           },
         ],
         yAxisFormatter: (value: number, index: number) =>
-          index !== 0 ? formatBytes(value) : "",
+          index !== 0 ? formatBytes(value, false, 0) : "",
         data: chartData,
       },
       {
@@ -233,8 +237,8 @@ const LoadCharts = memo(
           };
 
       return (
-        <Card className={cn} key={config.id} style={{ height: "220px" }}>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-1 h-[80px]">
+        <Card className={cn} key={config.id}>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-1 min-h-[56px]">
             <CardTitle className="text-sm font-medium">
               {config.title}
             </CardTitle>
@@ -283,11 +287,11 @@ const LoadCharts = memo(
                     orientation="left"
                     type="number"
                     tick={{
-                      dx: -8,
+                      dx: -4,
+                      fontSize: 11,
                       fill: "var(--theme-text-muted-color)",
                     }}
-                    width={200}
-                    mirror={true}
+                    width={64}
                   />
                   <Tooltip
                     cursor={false}
@@ -306,8 +310,11 @@ const LoadCharts = memo(
                         dataKey={series.dataKey}
                         animationDuration={0}
                         stroke={series.color}
+                        strokeWidth={2}
                         fill={config.type === "area" ? series.color : undefined}
-                        opacity={0.8}
+                        fillOpacity={
+                          config.type === "area" ? 0.15 : undefined
+                        }
                         dot={false}
                       />
                     ))
@@ -316,8 +323,9 @@ const LoadCharts = memo(
                       dataKey={config.dataKey}
                       animationDuration={0}
                       stroke={config.color}
+                      strokeWidth={2}
                       fill={config.type === "area" ? config.color : undefined}
-                      opacity={0.8}
+                      fillOpacity={config.type === "area" ? 0.15 : undefined}
                       dot={false}
                     />
                   )}

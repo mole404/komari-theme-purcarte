@@ -38,7 +38,7 @@ const Footer = forwardRef<
             href="https://github.com/komari-monitor/komari"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-blue-500 hover:text-blue-600 transition-colors">
+            className="text-(--accent-11) hover:text-(--accent-12) hover:underline underline-offset-4 transition-colors">
             Komari Monitor
           </a>
           {" | "}
@@ -47,7 +47,7 @@ const Footer = forwardRef<
             href="https://github.com/Montia37/komari-theme-purcarte"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-blue-500 hover:text-blue-600 transition-colors">
+            className="text-(--accent-11) hover:text-(--accent-12) hover:underline underline-offset-4 transition-colors">
             PurCarte
           </a>
         </p>

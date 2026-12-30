@@ -26,9 +26,9 @@ export const CircleProgress: React.FC<CircleProgressProps> = ({
 
   const getColor = () => {
     if (color) return color;
-    if (percentage > 90) return "stroke-red-600";
-    if (percentage > 60) return "stroke-yellow-400";
-    return "stroke-green-500";
+    if (percentage > 90) return "stroke-(--status-danger)";
+    if (percentage > 60) return "stroke-(--status-warn)";
+    return "stroke-(--status-ok)";
   };
 
   return (
@@ -57,7 +57,10 @@ export const CircleProgress: React.FC<CircleProgressProps> = ({
         />
       </svg>
       {showPercentage && (
-        <div className="absolute inset-0 flex items-center justify-center text-xs font-medium">
+        <div
+          className={`absolute inset-0 flex items-center justify-center font-medium tabular-nums ${
+            size >= 48 ? "text-xs" : "text-[10px]"
+          }`}>
           {percentage.toFixed(0)}%
         </div>
       )}

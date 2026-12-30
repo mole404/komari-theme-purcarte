@@ -27,7 +27,7 @@ export const StatChip = memo(
           )}>
           <div
             className={cn(
-              "text-xs font-semibold",
+              "text-[11px] font-medium leading-none text-(--theme-text-muted-color)",
               isMobile ? "" : "tracking-widest"
             )}
             style={
@@ -36,7 +36,7 @@ export const StatChip = memo(
             {label}
           </div>
           <div
-            className={`text-xs font-semibold leading-tight ${
+            className={`text-xs font-semibold leading-tight tabular-nums ${
               textLeft ? "text-left" : ""
             }`}>
             {lines.map((line, index) => (
@@ -49,9 +49,14 @@ export const StatChip = memo(
 
     return (
       <div className="w-full py-1">
-        <div className="flex flex-col gap-2 items-center">
-          <label>{label}</label>
-          <div className={`font-medium -mt-2 ${textLeft ? "text-left" : ""}`}>
+        <div className="flex flex-col gap-1.5 items-center">
+          <label className="text-[11px] font-medium leading-none text-(--theme-text-muted-color)">
+            {label}
+          </label>
+          <div
+            className={`text-base font-semibold leading-tight tabular-nums ${
+              textLeft ? "text-left" : ""
+            }`}>
             {lines.map((line, index) => (
               <div key={index}>{line}</div>
             ))}

@@ -45,8 +45,6 @@ export default function BootScreen({
       data-theme={theme}
       role="status"
       aria-live="polite">
-      <div className="boot-aura boot-aura-1" />
-      <div className="boot-aura boot-aura-2" />
       <div className="boot-inner">
         <div className="boot-ring" />
         <p className="boot-title">Loading</p>

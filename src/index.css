@@ -137,10 +137,21 @@
     --purcarte-card-color: var(--card-light);
     --theme-text-muted-color: var(--secondary-foreground);
     --theme-line-muted-color: rgb(from var(--secondary-foreground) r g b / 0.8);
+    --status-ok: #15803d;
+    --status-warn: #b45309;
+    --status-danger: #b91c1c;
+    --chart-line-1: #2563eb;
+    --chart-line-2: #ea580c;
+    --chart-line-3: #0d9488;
   }
 
   .radix-themes.dark {
     --purcarte-card-color: var(--card-dark);
+    --status-ok: #4ade80;
+    --status-warn: #fbbf24;
+    --status-danger: #f87171;
+    --chart-line-2: #fb923c;
+    --chart-line-3: #2dd4bf;
   }
 
   .purcarte-blur {
@@ -210,21 +221,24 @@
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: scale(0.95);
   }
   to {
     opacity: 1;
-    transform: scale(1);
   }
 }
 
 @keyframes fadeOut {
   from {
     opacity: 1;
-    transform: scale(1);
   }
   to {
     opacity: 0;
-    transform: scale(0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in,
+  .fade-out {
+    animation: none;
   }
 }
