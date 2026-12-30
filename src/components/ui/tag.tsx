@@ -33,6 +33,24 @@ interface TagItemProps {
   enableTransparentTags: boolean;
 }
 
+// 中文字形在 Windows 上只有 Regular/Bold 两档字重，西文 500 落到 400，
+// 视觉上中文比数字细；这里只给中文段加重字重，西文维持原样。
+const CJK_SPLIT = /([\u3000-\u303f\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff00-\uffef]+)/;
+
+const TagText: React.FC<{ text: string }> = ({ text }) => (
+  <>
+    {text.split(CJK_SPLIT).map((part, i) =>
+      CJK_SPLIT.test(part) ? (
+        <span key={i} className="font-semibold!">
+          {part}
+        </span>
+      ) : (
+        part
+      )
+    )}
+  </>
+);
+
 const TagItem: React.FC<TagItemProps> = ({
   tag,
   badgeColor,
@@ -55,16 +73,18 @@ const TagItem: React.FC<TagItemProps> = ({
       color={badgeColor}
       variant="surface"
       className="text-sm !block !flex-shrink overflow-hidden !text-ellipsis">
-      <label className="text-xs font-semibold!">{text}</label>
+      <label className="text-xs">
+        <TagText text={text} />
+      </label>
     </Badge>
   ) : (
     <div
       ref={tagRef}
       data-accent-color={badgeColor}
       className={cn(
-        "rt-reset rt-Badge rt-r-size-1 !text-xs transition-colors rt-Badge-tag-transparent !block !flex-shrink overflow-hidden text-ellipsis font-semibold!"
+        "rt-reset rt-Badge rt-r-size-1 !text-xs transition-colors rt-Badge-tag-transparent !block !flex-shrink overflow-hidden text-ellipsis"
       )}>
-      {text}
+      <TagText text={text} />
     </div>
   );
 

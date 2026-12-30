@@ -1,4 +1,4 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import type { NodeData } from "@/types/node";
 import { memo, useMemo, type ReactNode } from "react";
 import {
@@ -52,10 +52,7 @@ const Instance = memo(({ node }: InstanceProps) => {
 
   return (
     <Card className="h-full">
-      <CardHeader className="pb-2">
-        <CardTitle>{t("instancePage.title")}</CardTitle>
-      </CardHeader>
-      <CardContent className="grid grid-cols-2 @md:grid-cols-3 @lg:grid-cols-4 gap-x-6 gap-y-4">
+      <CardContent className="grid grid-cols-2 @md:grid-cols-3 @lg:grid-cols-4 justify-center gap-x-6 gap-y-5 p-5 max-w-[1060px] mx-auto">
         <InfoItem
           label={t("instancePage.cpu")}
           value={`${node.cpu_name} (x${node.cpu_cores})`}
@@ -70,6 +67,10 @@ const Instance = memo(({ node }: InstanceProps) => {
           value={node.gpu_name || t("node.notAvailable")}
         />
         <InfoItem label={t("instancePage.os")} value={node.os} />
+        <InfoItem
+          label={t("instancePage.kernelVersion")}
+          value={node.kernel_version || t("node.notAvailable")}
+        />
         <InfoItem
           label={t("instancePage.mem")}
           value={
@@ -102,7 +103,6 @@ const Instance = memo(({ node }: InstanceProps) => {
           }
         />
         <InfoItem
-          className="@md:col-span-2"
           label={t("instancePage.totalTraffic")}
           value={
             <div className="flex items-center gap-2">
@@ -145,6 +145,24 @@ const Instance = memo(({ node }: InstanceProps) => {
                     return Number.isFinite(num) ? num.toFixed(2) : "—";
                   })
                   .join(" | ")
+              : t("node.notAvailable")
+          }
+        />
+        <InfoItem
+          label={t("instancePage.connections")}
+          value={
+            stats && isOnline
+              ? `${t("chart.tcpPrefix")} ${stats.connections} / ${t(
+                  "chart.udpPrefix"
+                )} ${stats.connections_udp}`
+              : t("node.notAvailable")
+          }
+        />
+        <InfoItem
+          label={t("instancePage.processes")}
+          value={
+            stats && isOnline
+              ? String(stats.process)
               : t("node.notAvailable")
           }
         />
