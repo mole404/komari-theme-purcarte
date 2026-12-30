@@ -55,14 +55,14 @@ const TagItem: React.FC<TagItemProps> = ({
       color={badgeColor}
       variant="surface"
       className="text-sm !block !flex-shrink overflow-hidden !text-ellipsis">
-      <label className="text-xs">{text}</label>
+      <label className="text-xs font-semibold!">{text}</label>
     </Badge>
   ) : (
     <div
       ref={tagRef}
       data-accent-color={badgeColor}
       className={cn(
-        "rt-reset rt-Badge rt-r-size-1 !text-xs transition-colors rt-Badge-tag-transparent !block !flex-shrink overflow-hidden text-ellipsis"
+        "rt-reset rt-Badge rt-r-size-1 !text-xs transition-colors rt-Badge-tag-transparent !block !flex-shrink overflow-hidden text-ellipsis font-semibold!"
       )}>
       {text}
     </div>

@@ -147,6 +147,7 @@
 
   .radix-themes.dark {
     --purcarte-card-color: var(--card-dark);
+    --chart-line-1: #60a5fa;
     --status-ok: #4ade80;
     --status-warn: #fbbf24;
     --status-danger: #f87171;

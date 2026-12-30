@@ -1,7 +1,12 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { NodeData } from "@/types/node";
 import { memo, useMemo, type ReactNode } from "react";
-import { formatBytes, formatUptime, formatTrafficLimit } from "@/utils";
+import {
+  formatBytes,
+  formatUptime,
+  formatTrafficLimit,
+  cn,
+} from "@/utils";
 import { CircleProgress } from "@/components/ui/progress-circle";
 import { useNodeCommons } from "@/hooks/useNodeCommons";
 import { useLiveData } from "@/contexts/LiveDataContext";
@@ -14,9 +19,9 @@ interface InfoItemProps {
 }
 
 const InfoItem = ({ label, value, className }: InfoItemProps) => (
-  <div className={className}>
+  <div className={cn("min-w-0", className)}>
     <p className="text-secondary-foreground">{label}</p>
-    {typeof value === "string" ? <p>{value}</p> : value}
+    {typeof value === "string" ? <p className="break-words">{value}</p> : value}
   </div>
 );
 
@@ -50,9 +55,8 @@ const Instance = memo(({ node }: InstanceProps) => {
       <CardHeader className="pb-2">
         <CardTitle>{t("instancePage.title")}</CardTitle>
       </CardHeader>
-      <CardContent className="grid grid-cols-2 @md:grid-cols-3 @lg:grid-cols-4 gap-3">
+      <CardContent className="grid grid-cols-2 @md:grid-cols-3 @lg:grid-cols-4 gap-x-6 gap-y-4">
         <InfoItem
-          className="@md:col-span-2"
           label={t("instancePage.cpu")}
           value={`${node.cpu_name} (x${node.cpu_cores})`}
         />
@@ -98,6 +102,7 @@ const Instance = memo(({ node }: InstanceProps) => {
           }
         />
         <InfoItem
+          className="@md:col-span-2"
           label={t("instancePage.totalTraffic")}
           value={
             <div className="flex items-center gap-2">
@@ -110,7 +115,7 @@ const Instance = memo(({ node }: InstanceProps) => {
                   showPercentage={true}
                 />
               )}
-              <div>
+              <div className="min-w-0 leading-snug">
                 <p>
                   {stats && isOnline
                     ? `${t("node.uploadPrefix")} ${formatBytes(
@@ -120,7 +125,7 @@ const Instance = memo(({ node }: InstanceProps) => {
                       )}`
                     : t("node.notAvailable")}
                 </p>
-                <p>
+                <p className="text-xs text-secondary-foreground">
                   {formatTrafficLimit(
                     node.traffic_limit,
                     node.traffic_limit_type
