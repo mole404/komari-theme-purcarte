@@ -129,7 +129,7 @@ const InstancePage = () => {
   useEffect(() => {
     if (chartType === displayedChartType) {
       if (chartAnimationState === "fading-in") {
-        const timer = setTimeout(() => setChartAnimationState("idle"), 300);
+        const timer = setTimeout(() => setChartAnimationState("idle"), 150);
         return () => clearTimeout(timer);
       }
       return;
@@ -140,7 +140,7 @@ const InstancePage = () => {
     const outTimer = setTimeout(() => {
       setDisplayedChartType(chartType);
       setChartAnimationState("fading-in");
-    }, 200);
+    }, 150);
 
     return () => clearTimeout(outTimer);
   }, [chartType, displayedChartType, chartAnimationState]);
@@ -252,9 +252,9 @@ const InstancePage = () => {
       <div
         className={
           chartAnimationState === "fading-out"
-            ? "fade-out"
+            ? "chart-fade-out"
             : chartAnimationState === "fading-in"
-            ? "fade-in"
+            ? "chart-fade-in"
             : undefined
         }>
         <Suspense
