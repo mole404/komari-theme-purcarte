@@ -37,20 +37,22 @@ export const NodeDetailModal = ({ node, onClose }: NodeDetailModalProps) => {
       }`}
       onClick={handleClose}>
       <div
-        className={`purcarte-blur theme-card-style p-5 w-full max-w-4xl max-h-[80vh] shadow-2xl transition-transform duration-200 ${
+        className={`purcarte-blur theme-modal-style p-6 w-full max-w-5xl max-h-[85vh] transition-transform duration-200 ${
           isOpen && !isClosing ? "scale-100" : "scale-95"
         }`}
         onClick={(e) => e.stopPropagation()}>
-        <div className="flex justify-between items-center mb-2 h-full">
+        <div className="flex justify-between items-center mb-4 pb-3 border-b border-(--accent-4)/50">
           <h2 className="text-xl font-bold">
             {t("node.details", { name: node.name })}
           </h2>
-          <button onClick={handleClose}>
-            <X className="h-6 w-6" />
+          <button
+            onClick={handleClose}
+            className="-mr-2 -mt-1 rounded-lg p-1.5 text-secondary-foreground hover:text-primary hover:bg-(--accent-a3) transition-colors">
+            <X className="h-5 w-5" />
           </button>
         </div>
         <ScrollArea
-          className="h-[calc(80vh-100px)]"
+          className="h-[calc(85vh-120px)]"
           viewportProps={{ className: "p-2" }}>
           <div className="space-y-4 @container">
             {enableInstanceDetail && node && <Instance node={node} />}

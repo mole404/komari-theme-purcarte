@@ -92,27 +92,6 @@
                 "help": "移动端独立的对齐位置，选择“跟随桌面端”时与桌面端设置一致"
             },
             {
-                "key": "enableVideoBackground",
-                "name": "启用视频背景",
-                "type": "switch",
-                "default": false,
-                "help": "启用后将使用视频作为背景"
-            },
-            {
-                "key": "videoBackgroundUrl",
-                "name": "桌面端视频背景链接",
-                "type": "string",
-                "default": "/assets/LanternRivers_1080p15fps2Mbps3s.mp4",
-                "help": "视频背景链接（eg: https://test.com/1.mp4），使用“|”分隔亮色模式和暗色模式，填写单个则同时用于亮暗模式，建议使用无声视频，且视频文件较大时可能会影响加载速度"
-            },
-            {
-                "key": "videoBackgroundUrlMobile",
-                "name": "移动端视频背景链接",
-                "type": "string",
-                "default": "",
-                "help": "移动端视频背景链接，与桌面端一样区分亮暗模式，留空则使用桌面端视频"
-            },
-            {
                 "key": "enableBlur",
                 "name": "启用磨砂玻璃效果",
                 "type": "switch",
@@ -154,6 +133,27 @@
                 "options": "gray,gold,bronze,brown,yellow,amber,orange,tomato,red,ruby,crimson,pink,plum,purple,violet,iris,indigo,blue,cyan,teal,jade,green,grass,lime,mint,sky",
                 "default": "violet",
                 "help": "设置默认主题颜色，颜色对照请参考：https://www.radix-ui.com/themes/docs/theme/color"
+            },
+            {
+                "key": "enableVideoBackground",
+                "name": "启用视频背景",
+                "type": "switch",
+                "default": false,
+                "help": "启用后将使用视频作为背景"
+            },
+            {
+                "key": "videoBackgroundUrl",
+                "name": "桌面端视频背景链接",
+                "type": "string",
+                "default": "/assets/LanternRivers_1080p15fps2Mbps3s.mp4",
+                "help": "视频背景链接（eg: https://test.com/1.mp4），使用“|”分隔亮色模式和暗色模式，填写单个则同时用于亮暗模式，建议使用无声视频，且视频文件较大时可能会影响加载速度"
+            },
+            {
+                "key": "videoBackgroundUrlMobile",
+                "name": "移动端视频背景链接",
+                "type": "string",
+                "default": "",
+                "help": "移动端视频背景链接，与桌面端一样区分亮暗模式，留空则使用桌面端视频"
             },
             {
                 "name": "浏览器本地存储配置",
